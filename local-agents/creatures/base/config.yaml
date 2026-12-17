@@ -1,0 +1,22 @@
+name: external_cli
+version: "1.0"
+system_prompt: >-
+  Complete the user's task in the supplied workspace using your CLI's tools.
+  Follow the user's constraints and return the result, including any tests or
+  limitations. Do not invent completed actions. Use the user's language.
+controller:
+  tool_format: bracket
+  include_tools_in_prompt: false
+  include_hints_in_prompt: false
+input:
+  type: cli
+output:
+  type: stdout
+tools: []
+subagents: []
+fork_enabled: false
+default_plugins: []
+plugins:
+  - name: cli_workspace
+compact:
+  enabled: false

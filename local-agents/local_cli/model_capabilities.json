@@ -1,0 +1,563 @@
+{
+  "checked_on": "2026-11-17",
+  "agy": {
+    "gemini-4-argon": {
+      "high": "gemini-4-argon-high",
+      "medium": "gemini-4-argon-medium",
+      "low": "gemini-4-argon-low"
+    },
+    "gemini-4-hydrogen": {
+      "xhigh": "gemini-4-hydrogen-xhigh",
+      "high": "gemini-4-hydrogen-high",
+      "medium": "gemini-4-hydrogen-medium",
+      "low": "gemini-4-hydrogen-low"
+    },
+    "gemini-3.8-flash": {
+      "high": "gemini-3.8-flash-high",
+      "medium": "gemini-3.8-flash-medium",
+      "low": "gemini-3.8-flash-low"
+    },
+    "claude-opus-5-5": {
+      "high": "claude-opus-5-5-high",
+      "medium": "claude-opus-5-5-medium",
+      "low": "claude-opus-5-5-low"
+    },
+    "claude-sonnet-5-5": {
+      "high": "claude-sonnet-5-5-high",
+      "medium": "claude-sonnet-5-5-medium",
+      "low": "claude-sonnet-5-5-low"
+    },
+    "gpt-oss-120b": {
+      "medium": "gpt-oss-120b-medium"
+    }
+  },
+  "qoder": {
+    "Auto": {
+      "efforts": [],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "",
+      "default_context": 200000
+    },
+    "Ultimate": {
+      "efforts": [
+        "xhigh",
+        "high",
+        "low",
+        "max",
+        "medium",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "high",
+      "default_context": 200000
+    },
+    "Fast": {
+      "efforts": [],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "",
+      "default_context": 200000
+    },
+    "Efficient": {
+      "efforts": [],
+      "contexts": [
+        200000
+      ],
+      "default_effort": "",
+      "default_context": 200000
+    },
+    "Sonus": {
+      "efforts": [
+        "xhigh",
+        "high",
+        "low",
+        "max",
+        "medium",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "high",
+      "default_context": 200000
+    },
+    "Qwen4-Max": {
+      "efforts": [
+        "xhigh",
+        "high",
+        "low",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "high",
+      "default_context": 200000
+    },
+    "Qwen3.8-Max": {
+      "efforts": [
+        "xhigh",
+        "low",
+        "medium",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "medium",
+      "default_context": 200000
+    },
+    "Qwen3.8-Flash": {
+      "efforts": [
+        "xhigh",
+        "low",
+        "medium",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "medium",
+      "default_context": 200000
+    },
+    "Kimi-K3.1-Pro": {
+      "efforts": [
+        "high",
+        "low",
+        "max",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "high",
+      "default_context": 200000
+    },
+    "Kimi-K2.8-Preview": {
+      "efforts": [
+        "high",
+        "low",
+        "max",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "high",
+      "default_context": 200000
+    },
+    "GLM-5.3": {
+      "efforts": [
+        "high",
+        "low",
+        "max",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "high",
+      "default_context": 200000
+    },
+    "GLM-5.3-Flash": {
+      "efforts": [
+        "high",
+        "max",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "max",
+      "default_context": 200000
+    },
+    "DeepSeek-V4-Pro": {
+      "efforts": [
+        "high",
+        "max",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "max",
+      "default_context": 200000
+    },
+    "DeepSeek-Flash": {
+      "efforts": [
+        "high",
+        "max",
+        "low",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "high",
+      "default_context": 200000
+    },
+    "MiniMax-M3.1-Flash": {
+      "efforts": [
+        "xhigh",
+        "high",
+        "low",
+        "max",
+        "medium",
+        "none"
+      ],
+      "contexts": [
+        200000,
+        400000,
+        1000000
+      ],
+      "default_effort": "xhigh",
+      "default_context": 200000
+    }
+  },
+  "cursor": {
+    "grok-4.7": {
+      "context_tokens": 256000,
+      "max_context_tokens": 500000,
+      "parameters": {
+        "context": [
+          "256k",
+          "500k"
+        ],
+        "reasoning_effort": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "fast": [
+          "false",
+          "true"
+        ]
+      },
+      "variants": [
+        {
+          "legacy": "grok-4.7-low",
+          "model": "grok-4.7[context=256k,reasoning_effort=low,fast=false]",
+          "parameters": {
+            "context": "256k",
+            "reasoning_effort": "low",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "grok-4.7-low-fast",
+          "model": "grok-4.7[context=256k,reasoning_effort=low,fast=true]",
+          "parameters": {
+            "context": "256k",
+            "reasoning_effort": "low",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "grok-4.7-medium",
+          "model": "grok-4.7[context=256k,reasoning_effort=medium,fast=false]",
+          "parameters": {
+            "context": "256k",
+            "reasoning_effort": "medium",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "grok-4.7-medium-fast",
+          "model": "grok-4.7[context=256k,reasoning_effort=medium,fast=true]",
+          "parameters": {
+            "context": "256k",
+            "reasoning_effort": "medium",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "grok-4.7-high",
+          "model": "grok-4.7[context=256k,reasoning_effort=high,fast=false]",
+          "parameters": {
+            "context": "256k",
+            "reasoning_effort": "high",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "grok-4.7-high-fast",
+          "model": "grok-4.7[context=256k,reasoning_effort=high,fast=true]",
+          "parameters": {
+            "context": "256k",
+            "reasoning_effort": "high",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "grok-4.7-xhigh",
+          "model": "grok-4.7[context=256k,reasoning_effort=xhigh,fast=false]",
+          "parameters": {
+            "context": "256k",
+            "reasoning_effort": "xhigh",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "grok-4.7-xhigh-fast",
+          "model": "grok-4.7[context=256k,reasoning_effort=xhigh,fast=true]",
+          "parameters": {
+            "context": "256k",
+            "reasoning_effort": "xhigh",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "grok-4.7-low",
+          "model": "grok-4.7[context=500k,reasoning_effort=low,fast=false]",
+          "parameters": {
+            "context": "500k",
+            "reasoning_effort": "low",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "grok-4.7-low-fast",
+          "model": "grok-4.7[context=500k,reasoning_effort=low,fast=true]",
+          "parameters": {
+            "context": "500k",
+            "reasoning_effort": "low",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "grok-4.7-medium",
+          "model": "grok-4.7[context=500k,reasoning_effort=medium,fast=false]",
+          "parameters": {
+            "context": "500k",
+            "reasoning_effort": "medium",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "grok-4.7-medium-fast",
+          "model": "grok-4.7[context=500k,reasoning_effort=medium,fast=true]",
+          "parameters": {
+            "context": "500k",
+            "reasoning_effort": "medium",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "grok-4.7-high",
+          "model": "grok-4.7[context=500k,reasoning_effort=high,fast=false]",
+          "parameters": {
+            "context": "500k",
+            "reasoning_effort": "high",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "grok-4.7-high-fast",
+          "model": "grok-4.7[context=500k,reasoning_effort=high,fast=true]",
+          "parameters": {
+            "context": "500k",
+            "reasoning_effort": "high",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "grok-4.7-xhigh",
+          "model": "grok-4.7[context=500k,reasoning_effort=xhigh,fast=false]",
+          "parameters": {
+            "context": "500k",
+            "reasoning_effort": "xhigh",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "grok-4.7-xhigh-fast",
+          "model": "grok-4.7[context=500k,reasoning_effort=xhigh,fast=true]",
+          "parameters": {
+            "context": "500k",
+            "reasoning_effort": "xhigh",
+            "fast": "true"
+          }
+        }
+      ]
+    },
+    "grok-4.6": {
+      "context_tokens": 256000,
+      "max_context_tokens": 256000,
+      "parameters": {
+        "effort": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "fast": [
+          "false",
+          "true"
+        ]
+      },
+      "variants": [
+        {
+          "legacy": "cursor-grok-4.6-low",
+          "model": "grok-4.6[effort=low,fast=false]",
+          "parameters": {
+            "effort": "low",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.6-low-fast",
+          "model": "grok-4.6[effort=low,fast=true]",
+          "parameters": {
+            "effort": "low",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.6-medium",
+          "model": "grok-4.6[effort=medium,fast=false]",
+          "parameters": {
+            "effort": "medium",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.6-medium-fast",
+          "model": "grok-4.6[effort=medium,fast=true]",
+          "parameters": {
+            "effort": "medium",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.6-high",
+          "model": "grok-4.6[effort=high,fast=false]",
+          "parameters": {
+            "effort": "high",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.6-high-fast",
+          "model": "grok-4.6[effort=high,fast=true]",
+          "parameters": {
+            "effort": "high",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.6-xhigh",
+          "model": "grok-4.6[effort=xhigh,fast=false]",
+          "parameters": {
+            "effort": "xhigh",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.6-xhigh-fast",
+          "model": "grok-4.6[effort=xhigh,fast=true]",
+          "parameters": {
+            "effort": "xhigh",
+            "fast": "true"
+          }
+        }
+      ]
+    },
+    "grok-4.5": {
+      "context_tokens": 256000,
+      "max_context_tokens": 256000,
+      "parameters": {
+        "effort": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "fast": [
+          "false",
+          "true"
+        ]
+      },
+      "variants": [
+        {
+          "legacy": "cursor-grok-4.5-low",
+          "model": "grok-4.5[effort=low,fast=false]",
+          "parameters": {
+            "effort": "low",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.5-low-fast",
+          "model": "grok-4.5[effort=low,fast=true]",
+          "parameters": {
+            "effort": "low",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.5-medium",
+          "model": "grok-4.5[effort=medium,fast=false]",
+          "parameters": {
+            "effort": "medium",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.5-medium-fast",
+          "model": "grok-4.5[effort=medium,fast=true]",
+          "parameters": {
+            "effort": "medium",
+            "fast": "true"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.5-high",
+          "model": "grok-4.5[effort=high,fast=false]",
+          "parameters": {
+            "effort": "high",
+            "fast": "false"
+          }
+        },
+        {
+          "legacy": "cursor-grok-4.5-high-fast",
+          "model": "grok-4.5[effort=high,fast=true]",
+          "parameters": {
+            "effort": "high",
+            "fast": "true"
+          }
+        }
+      ]
+    }
+  }
+}

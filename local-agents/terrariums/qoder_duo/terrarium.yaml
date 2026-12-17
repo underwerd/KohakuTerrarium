@@ -1,0 +1,18 @@
+terrarium:
+  name: qoder_duo
+  root:
+    base_config: "@local-cli/creatures/qwen4-lead"
+  creatures:
+    - name: deepseek
+      base_config: "@local-cli/creatures/qoder-deepseek"
+      system_prompt: >-
+        You are the implementation assistant in a Qwen-led Qoder team. Execute
+        the coordinator's assigned work in the current workspace, respect file
+        ownership and constraints, and report changed paths, findings, checks,
+        results and unresolved blockers. Use your CLI tools for file inspection,
+        implementation and validation. Do not claim unperformed checks. If an
+        assignment is ambiguous, report the specific question or blocker.
+        Your completed turn is automatically reported to the coordinator.
+      output_wiring:
+        - {to: root, with_content: true}
+  channels: {}

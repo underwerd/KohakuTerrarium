@@ -1,0 +1,18 @@
+terrarium:
+  name: cli_team
+  root:
+    base_config: "@local-cli/creatures/coordinator"
+  creatures:
+    - name: codex
+      base_config: "@local-cli/creatures/codex"
+      output_wiring:
+        - {to: root, with_content: true}
+    - name: grok
+      base_config: "@local-cli/creatures/grok"
+      output_wiring:
+        - {to: root, with_content: true}
+    - name: qoder
+      base_config: "@local-cli/creatures/qoder"
+      output_wiring:
+        - {to: root, with_content: true}
+  channels: {}

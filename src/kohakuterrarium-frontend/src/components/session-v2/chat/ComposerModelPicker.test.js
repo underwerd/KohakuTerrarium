@@ -2,6 +2,7 @@ import { flushPromises, mount } from "@vue/test-utils"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { defineComponent, h, reactive, ref } from "vue"
 
+vi.mock("@/stores/runtimeScope", () => ({ getRuntimeScope: () => "test-host" }))
 vi.mock("@/composables/useModelInventory", async () => {
   const { ref } = await import("vue")
   const state = {

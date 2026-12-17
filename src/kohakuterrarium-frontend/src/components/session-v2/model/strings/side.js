@@ -7,6 +7,7 @@ export default {
     "side.drive.title": "Drive",
     "side.terminal.title": "Terminal",
     "side.graph.title": "Graph",
+    "side.roles.title": "Roles and responsibilities",
     "side.widget.title": "Widget",
     "side.widgets.title": "Chat widgets",
     "side.canvas.empty":
@@ -42,6 +43,7 @@ export default {
     "side.drive.title": "驅動",
     "side.terminal.title": "終端機",
     "side.graph.title": "圖",
+    "side.roles.title": "角色與職責",
     "side.widget.title": "小工具",
     "side.widgets.title": "對話小工具",
     "side.canvas.empty": "尚無成果。圖片、長程式碼區塊與檔案預覽會出現在這裡。",
@@ -76,6 +78,7 @@ export default {
     "side.drive.title": "驱动",
     "side.terminal.title": "终端",
     "side.graph.title": "图",
+    "side.roles.title": "角色与职责",
     "side.widget.title": "小组件",
     "side.widgets.title": "对话小组件",
     "side.canvas.empty": "暂无成果。图片、长代码块与文件预览会出现在这里。",

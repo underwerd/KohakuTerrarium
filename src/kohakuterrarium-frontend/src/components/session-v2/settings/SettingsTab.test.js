@@ -47,7 +47,16 @@ describe("desktop Settings tab", () => {
     const ids = wrapper
       .findAll("[data-settings-nav] [data-section]")
       .map((b) => b.attributes("data-section"))
-    expect(ids).toEqual(["model", "modules", "workspace", "env", "triggers", "cost", "extensions"])
+    expect(ids).toEqual([
+      "model",
+      "roles",
+      "modules",
+      "workspace",
+      "env",
+      "triggers",
+      "cost",
+      "extensions",
+    ])
     expect(wrapper.find("[data-section='model']").attributes("aria-current")).toBe("page")
 
     await wrapper.find("[data-section='env']").trigger("click")

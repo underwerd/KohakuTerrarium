@@ -20,6 +20,8 @@
       <button class="kt-graph-action" @click="actions.openInspector(creature.sessionId)"><span class="i-carbon-search-locate" />{{ t("graph.action.inspect") }}</button>
     </div>
 
+    <RoleEditor v-if="!view.isSample" :key="`${runtimeGeneration}:${creature.sessionId}:${creature.id}`" :group-id="creature.sessionId" :member-id="creature.creatureId || creature.id" />
+
     <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
       <dt class="text-warm-500">{{ t("graph.field.model") }}</dt>
       <dd class="min-w-0 text-warm-700 dark:text-warm-300"><CreatureModelPicker :key="`${runtimeGeneration}:${creature.sessionId}:${creature.id}`" :creature="creature" :view="view" /></dd>
@@ -86,6 +88,7 @@ import SiteChip from "@/components/cluster/SiteChip.vue"
 import { statusStyle } from "@/components/graph/graphTheme"
 import { creatureDeleteRequest } from "@/components/graph/dock/details/deleteRequests"
 import CreatureModelPicker from "@/components/graph/dock/details/CreatureModelPicker.vue"
+import RoleEditor from "@/components/team/RoleEditor.vue"
 import { formatTokens, percentOf } from "@/components/session-v2/model/status/statusModel"
 import { getRuntimeScope } from "@/stores/runtimeScope"
 import { channelNodeId } from "@/utils/graph/data/model"

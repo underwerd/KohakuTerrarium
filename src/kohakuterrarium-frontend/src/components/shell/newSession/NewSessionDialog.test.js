@@ -5,6 +5,25 @@ import { createPinia, setActivePinia } from "pinia"
 const createSession = vi.hoisted(() => vi.fn())
 const openTab = vi.hoisted(() => vi.fn())
 const cluster = vi.hoisted(() => ({ isCluster: false }))
+const prepareRole = vi.hoisted(() => vi.fn())
+vi.mock("@/components/team/WorkspaceAccess.vue", () => ({
+  default: {
+    props: ["path", "remote"],
+    emits: ["pending"],
+    template: "<div data-test='access-stub' :data-pwd='path' />",
+  },
+}))
+vi.mock("@/utils/teamRoles", () => ({
+  ROLE_IDS: ["lead", "executor", "reviewer", "researcher", "custom"],
+  defaultTeam: () => ({
+    name: "team",
+    nodes: [
+      { name: "root", role: "lead" },
+      { name: "worker", role: "executor" },
+    ],
+  }),
+  teamRolesAPI: { prepare: prepareRole, catalog: async () => ({ types: {} }) },
+}))
 
 vi.mock("@/utils/api", () => ({
   configAPI: {
@@ -56,6 +75,7 @@ beforeEach(() => {
   configAPI.listTerrariums.mockReset().mockResolvedValue([row("swe_team", "terrariums")])
   createSession.mockReset().mockResolvedValue("sid")
   openTab.mockReset()
+  prepareRole.mockReset().mockResolvedValue({ config_path: "@local-cli/terrariums/teams/prepared" })
 })
 
 afterEach(() => {
@@ -63,6 +83,44 @@ afterEach(() => {
 })
 
 describe("NewSessionDialog: creature", () => {
+  it("prepares a team inside the create dialog and starts the returned recipe", async () => {
+    const w = mount(NewSessionDialog, { attachTo: document.body })
+    await flushPromises()
+    await w.find('[data-test="new-mode-team"]').trigger("click")
+    await flushPromises()
+    expect(w.find('[data-test="team-composition"]').exists()).toBe(true)
+    expect(w.find('[data-test="new-config-path-input"]').exists()).toBe(false)
+    await submit(w).trigger("click")
+    await flushPromises()
+    expect(prepareRole).toHaveBeenCalledWith({
+      team: expect.objectContaining({ nodes: expect.any(Array) }),
+    })
+    expect(createSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        kind: "terrarium",
+        configPath: "@local-cli/terrariums/teams/prepared",
+      }),
+    )
+    w.unmount()
+  })
+  it("adds responsibilities to a creature before creating its chat", async () => {
+    const w = mount(NewSessionDialog, { attachTo: document.body })
+    await flushPromises()
+    await configInput(w).setValue("@pkg/creatures/general")
+    await w.find('[data-test="new-role"]').setValue("reviewer")
+    await w.find('[data-test="new-role-instructions"]').setValue("Review changes only")
+    await submit(w).trigger("click")
+    await flushPromises()
+    expect(prepareRole).toHaveBeenCalledWith({
+      config_path: "@pkg/creatures/general",
+      role: "reviewer",
+      instructions: "Review changes only",
+    })
+    expect(createSession).toHaveBeenCalledWith(
+      expect.objectContaining({ configPath: "@local-cli/terrariums/teams/prepared" }),
+    )
+    w.unmount()
+  })
   it("starts a catalog creature on the default machine in its working directory", async () => {
     const w = mount(NewSessionDialog, { attachTo: document.body })
     await flushPromises()

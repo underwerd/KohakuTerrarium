@@ -1,0 +1,2322 @@
+name: local-cli
+version: 0.13.1
+framework: '>=2.2.0,<3.0.0'
+description: Configurable agy, Qoder and Cursor Grok CLI agents with a coordinated
+  team
+creatures:
+- name: grok
+  path: creatures/grok
+  description: Cursor CLI with selectable Grok versions, effort and fast variants
+- name: agy
+  path: creatures/agy
+  description: agy CLI with selectable Gemini, Claude and GPT-OSS models
+- name: qoder
+  path: creatures/qoder
+  description: Qoder CLI with selectable Qwen, DeepSeek, GLM, Kimi and MiniMax models
+- name: qoder-deepseek
+  path: creatures/qoder-deepseek
+  description: Qoder DeepSeek V4.1 Flash, max reasoning and 1M context
+- name: codex
+  path: creatures/codex
+  description: Codex GPT-6.1 Sol execution agent
+- name: coordinator
+  path: creatures/coordinator
+  description: agy coordinator with selectable models and host scheduling tools
+- name: qwen4-lead
+  path: creatures/qwen4-lead
+  description: Qwen4 lead with native Terrarium task dispatch
+terrariums:
+- name: cli_team
+  path: terrariums/cli_team
+  description: agy coordinates Codex, Qoder and Cursor Grok workers with selectable
+    models
+- name: qoder_duo
+  path: terrariums/qoder_duo
+  description: Qwen4 plans and reviews; DeepSeek Flash implements and reports
+llm_backends:
+- name: cursor-cli
+  module: local_cli.model_options
+  class: CursorCLIProvider
+  display_name: Cursor CLI (Grok)
+  credentials: external
+- name: agy-cli
+  module: local_cli.model_options
+  class: AgyCLIProvider
+  display_name: agy CLI (Gemini)
+  credentials: external
+- name: qoder-cli
+  module: local_cli.qoder
+  class: QoderCLIProvider
+  display_name: Qoder CLI
+  credentials: external
+- name: agy-coordinator
+  module: local_cli.event_runtime
+  class: AgyCoordinatorProvider
+  display_name: agy coordinator
+  credentials: external
+- name: qoder-coordinator
+  module: local_cli.event_runtime
+  class: QoderCoordinatorProvider
+  display_name: Qoder team coordinator
+  credentials: external
+- name: cursor-coordinator
+  module: local_cli.event_runtime
+  class: CursorCoordinatorProvider
+  display_name: Cursor team coordinator
+  credentials: external
+llm_presets:
+- name: gemini-4-argon-high
+  provider: agy-cli
+  model: gemini-4-argon-high
+  max_context: 128000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gemini-4-argon-medium
+  provider: agy-cli
+  model: gemini-4-argon-medium
+  max_context: 128000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gemini-4-argon-low
+  provider: agy-cli
+  model: gemini-4-argon-low
+  max_context: 128000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gemini-4-hydrogen-xhigh
+  provider: agy-cli
+  model: gemini-4-hydrogen-xhigh
+  max_context: 128000
+  reasoning_effort: xhigh
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+- name: gemini-4-hydrogen-high
+  provider: agy-cli
+  model: gemini-4-hydrogen-high
+  max_context: 128000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+- name: gemini-4-hydrogen-medium
+  provider: agy-cli
+  model: gemini-4-hydrogen-medium
+  max_context: 128000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+- name: gemini-4-hydrogen-low
+  provider: agy-cli
+  model: gemini-4-hydrogen-low
+  max_context: 128000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+- name: gemini-pro-orchestrator-g1-pro
+  provider: agy-cli
+  model: gemini-pro-orchestrator-g1-pro
+  max_context: 128000
+- name: gemini-3.8-flash-high
+  provider: agy-cli
+  model: gemini-3.8-flash-high
+  max_context: 128000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gemini-3.8-flash-medium
+  provider: agy-cli
+  model: gemini-3.8-flash-medium
+  max_context: 128000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gemini-3.8-flash-low
+  provider: agy-cli
+  model: gemini-3.8-flash-low
+  max_context: 128000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-opus-5-5-high
+  provider: agy-cli
+  model: claude-opus-5-5-high
+  max_context: 128000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-opus-5-5-medium
+  provider: agy-cli
+  model: claude-opus-5-5-medium
+  max_context: 128000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-opus-5-5-low
+  provider: agy-cli
+  model: claude-opus-5-5-low
+  max_context: 128000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-sonnet-5-5-high
+  provider: agy-cli
+  model: claude-sonnet-5-5-high
+  max_context: 128000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-sonnet-5-5-medium
+  provider: agy-cli
+  model: claude-sonnet-5-5-medium
+  max_context: 128000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-sonnet-5-5-low
+  provider: agy-cli
+  model: claude-sonnet-5-5-low
+  max_context: 128000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gpt-oss-120b-medium
+  provider: agy-cli
+  model: gpt-oss-120b-medium
+  max_context: 128000
+- name: gemini-4-argon-high
+  provider: agy-coordinator
+  model: gemini-4-argon-high
+  max_context: 128000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gemini-4-argon-medium
+  provider: agy-coordinator
+  model: gemini-4-argon-medium
+  max_context: 128000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gemini-4-argon-low
+  provider: agy-coordinator
+  model: gemini-4-argon-low
+  max_context: 128000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gemini-4-hydrogen-xhigh
+  provider: agy-coordinator
+  model: gemini-4-hydrogen-xhigh
+  max_context: 128000
+  reasoning_effort: xhigh
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+- name: gemini-4-hydrogen-high
+  provider: agy-coordinator
+  model: gemini-4-hydrogen-high
+  max_context: 128000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+- name: gemini-4-hydrogen-medium
+  provider: agy-coordinator
+  model: gemini-4-hydrogen-medium
+  max_context: 128000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+- name: gemini-4-hydrogen-low
+  provider: agy-coordinator
+  model: gemini-4-hydrogen-low
+  max_context: 128000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+- name: gemini-pro-orchestrator-g1-pro
+  provider: agy-coordinator
+  model: gemini-pro-orchestrator-g1-pro
+  max_context: 128000
+- name: gemini-3.8-flash-high
+  provider: agy-coordinator
+  model: gemini-3.8-flash-high
+  max_context: 128000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gemini-3.8-flash-medium
+  provider: agy-coordinator
+  model: gemini-3.8-flash-medium
+  max_context: 128000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gemini-3.8-flash-low
+  provider: agy-coordinator
+  model: gemini-3.8-flash-low
+  max_context: 128000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-opus-5-5-high
+  provider: agy-coordinator
+  model: claude-opus-5-5-high
+  max_context: 128000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-opus-5-5-medium
+  provider: agy-coordinator
+  model: claude-opus-5-5-medium
+  max_context: 128000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-opus-5-5-low
+  provider: agy-coordinator
+  model: claude-opus-5-5-low
+  max_context: 128000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-sonnet-5-5-high
+  provider: agy-coordinator
+  model: claude-sonnet-5-5-high
+  max_context: 128000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-sonnet-5-5-medium
+  provider: agy-coordinator
+  model: claude-sonnet-5-5-medium
+  max_context: 128000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: claude-sonnet-5-5-low
+  provider: agy-coordinator
+  model: claude-sonnet-5-5-low
+  max_context: 128000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+- name: gpt-oss-120b-medium
+  provider: agy-coordinator
+  model: gpt-oss-120b-medium
+  max_context: 128000
+- name: auto
+  provider: qoder-cli
+  model: Auto
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  variation_groups:
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: ultimate
+  provider: qoder-cli
+  model: Ultimate
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: fast
+  provider: qoder-cli
+  model: Fast
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  variation_groups:
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: efficient
+  provider: qoder-cli
+  model: Efficient
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+- name: sonus
+  provider: qoder-cli
+  model: Sonus
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: qwen4-max
+  provider: qoder-cli
+  model: Qwen4-Max
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: qwen3.8-max
+  provider: qoder-cli
+  model: Qwen3.8-Max
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      xhigh:
+        reasoning_effort: xhigh
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: qwen3.8-flash
+  provider: qoder-cli
+  model: Qwen3.8-Flash
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      xhigh:
+        reasoning_effort: xhigh
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: kimi-k3.1-pro
+  provider: qoder-cli
+  model: Kimi-K3.1-Pro
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: kimi-k2.8-preview
+  provider: qoder-cli
+  model: Kimi-K2.8-Preview
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: glm-5.3
+  provider: qoder-cli
+  model: GLM-5.3
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: glm-5.3-flash
+  provider: qoder-cli
+  model: GLM-5.3-Flash
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: max
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: deepseek-v4-pro
+  provider: qoder-cli
+  model: DeepSeek-V4-Pro
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: max
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: minimax-m3.1-flash
+  provider: qoder-cli
+  model: MiniMax-M3.1-Flash
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: xhigh
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: qwen4-max-preview
+  provider: qoder-cli
+  model: Qwen4-Max
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: deepseek-v4.1-flash-max-1m
+  provider: qoder-cli
+  model: DeepSeek-Flash
+  max_context: 1000000
+  reasoning_effort: max
+  extra_body:
+    cli_context_window: 1000000
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: grok-4.7-low
+  provider: cursor-cli
+  model: grok-4.7-low
+  max_context: 256000
+  reasoning_effort: low
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-low-fast
+  provider: cursor-cli
+  model: grok-4.7-low-fast
+  max_context: 256000
+  reasoning_effort: low
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-medium
+  provider: cursor-cli
+  model: grok-4.7-medium
+  max_context: 256000
+  reasoning_effort: medium
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-medium-fast
+  provider: cursor-cli
+  model: grok-4.7-medium-fast
+  max_context: 256000
+  reasoning_effort: medium
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-high
+  provider: cursor-cli
+  model: grok-4.7-high
+  max_context: 256000
+  reasoning_effort: high
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-high-fast
+  provider: cursor-cli
+  model: grok-4.7-high-fast
+  max_context: 256000
+  reasoning_effort: high
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-xhigh
+  provider: cursor-cli
+  model: grok-4.7-xhigh
+  max_context: 256000
+  reasoning_effort: xhigh
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-xhigh-fast
+  provider: cursor-cli
+  model: grok-4.7-xhigh-fast
+  max_context: 256000
+  reasoning_effort: xhigh
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: cursor-grok-4.6-low
+  provider: cursor-cli
+  model: cursor-grok-4.6-low
+  max_context: 256000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-low-fast
+  provider: cursor-cli
+  model: cursor-grok-4.6-low-fast
+  max_context: 256000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-medium
+  provider: cursor-cli
+  model: cursor-grok-4.6-medium
+  max_context: 256000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-medium-fast
+  provider: cursor-cli
+  model: cursor-grok-4.6-medium-fast
+  max_context: 256000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-high
+  provider: cursor-cli
+  model: cursor-grok-4.6-high
+  max_context: 256000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-high-fast
+  provider: cursor-cli
+  model: cursor-grok-4.6-high-fast
+  max_context: 256000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-xhigh
+  provider: cursor-cli
+  model: cursor-grok-4.6-xhigh
+  max_context: 256000
+  reasoning_effort: xhigh
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-xhigh-fast
+  provider: cursor-cli
+  model: cursor-grok-4.6-xhigh-fast
+  max_context: 256000
+  reasoning_effort: xhigh
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-low
+  provider: cursor-cli
+  model: cursor-grok-4.5-low
+  max_context: 256000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-low-fast
+  provider: cursor-cli
+  model: cursor-grok-4.5-low-fast
+  max_context: 256000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-medium
+  provider: cursor-cli
+  model: cursor-grok-4.5-medium
+  max_context: 256000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-medium-fast
+  provider: cursor-cli
+  model: cursor-grok-4.5-medium-fast
+  max_context: 256000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-high
+  provider: cursor-cli
+  model: cursor-grok-4.5-high
+  max_context: 256000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-high-fast
+  provider: cursor-cli
+  model: cursor-grok-4.5-high-fast
+  max_context: 256000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: qwen4-max
+  provider: qoder-coordinator
+  model: Qwen4-Max
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: auto
+  provider: qoder-coordinator
+  model: Auto
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  variation_groups:
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: ultimate
+  provider: qoder-coordinator
+  model: Ultimate
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: fast
+  provider: qoder-coordinator
+  model: Fast
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  variation_groups:
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: efficient
+  provider: qoder-coordinator
+  model: Efficient
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+- name: sonus
+  provider: qoder-coordinator
+  model: Sonus
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: qwen3.8-max
+  provider: qoder-coordinator
+  model: Qwen3.8-Max
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      xhigh:
+        reasoning_effort: xhigh
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: qwen3.8-flash
+  provider: qoder-coordinator
+  model: Qwen3.8-Flash
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      xhigh:
+        reasoning_effort: xhigh
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: kimi-k3.1-pro
+  provider: qoder-coordinator
+  model: Kimi-K3.1-Pro
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: kimi-k2.8-preview
+  provider: qoder-coordinator
+  model: Kimi-K2.8-Preview
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: glm-5.3
+  provider: qoder-coordinator
+  model: GLM-5.3
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: glm-5.3-flash
+  provider: qoder-coordinator
+  model: GLM-5.3-Flash
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: max
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: deepseek-v4-pro
+  provider: qoder-coordinator
+  model: DeepSeek-V4-Pro
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: max
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: minimax-m3.1-flash
+  provider: qoder-coordinator
+  model: MiniMax-M3.1-Flash
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: xhigh
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: qwen4-max-preview
+  provider: qoder-coordinator
+  model: Qwen4-Max
+  max_context: 200000
+  extra_body:
+    cli_context_window: 200000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: deepseek-v4.1-flash-max-1m
+  provider: qoder-coordinator
+  model: DeepSeek-Flash
+  max_context: 1000000
+  reasoning_effort: max
+  extra_body:
+    cli_context_window: 1000000
+  variation_groups:
+    reasoning:
+      none:
+        reasoning_effort: none
+      low:
+        reasoning_effort: low
+      high:
+        reasoning_effort: high
+      max:
+        reasoning_effort: max
+    context:
+      200k:
+        max_context: 200000
+        extra_body.cli_context_window: 200000
+      400k:
+        max_context: 400000
+        extra_body.cli_context_window: 400000
+      1m:
+        max_context: 1000000
+        extra_body.cli_context_window: 1000000
+- name: grok-4.7-low
+  provider: cursor-coordinator
+  model: grok-4.7-low
+  max_context: 256000
+  reasoning_effort: low
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-low-fast
+  provider: cursor-coordinator
+  model: grok-4.7-low-fast
+  max_context: 256000
+  reasoning_effort: low
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-medium
+  provider: cursor-coordinator
+  model: grok-4.7-medium
+  max_context: 256000
+  reasoning_effort: medium
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-medium-fast
+  provider: cursor-coordinator
+  model: grok-4.7-medium-fast
+  max_context: 256000
+  reasoning_effort: medium
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-high
+  provider: cursor-coordinator
+  model: grok-4.7-high
+  max_context: 256000
+  reasoning_effort: high
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-high-fast
+  provider: cursor-coordinator
+  model: grok-4.7-high-fast
+  max_context: 256000
+  reasoning_effort: high
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-xhigh
+  provider: cursor-coordinator
+  model: grok-4.7-xhigh
+  max_context: 256000
+  reasoning_effort: xhigh
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: grok-4.7-xhigh-fast
+  provider: cursor-coordinator
+  model: grok-4.7-xhigh-fast
+  max_context: 256000
+  reasoning_effort: xhigh
+  extra_body:
+    cli_context: 256k
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+    context:
+      256k:
+        max_context: 256000
+        extra_body.cli_context: 256k
+      500k:
+        max_context: 500000
+        extra_body.cli_context: 500k
+- name: cursor-grok-4.6-low
+  provider: cursor-coordinator
+  model: cursor-grok-4.6-low
+  max_context: 256000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-low-fast
+  provider: cursor-coordinator
+  model: cursor-grok-4.6-low-fast
+  max_context: 256000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-medium
+  provider: cursor-coordinator
+  model: cursor-grok-4.6-medium
+  max_context: 256000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-medium-fast
+  provider: cursor-coordinator
+  model: cursor-grok-4.6-medium-fast
+  max_context: 256000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-high
+  provider: cursor-coordinator
+  model: cursor-grok-4.6-high
+  max_context: 256000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-high-fast
+  provider: cursor-coordinator
+  model: cursor-grok-4.6-high-fast
+  max_context: 256000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-xhigh
+  provider: cursor-coordinator
+  model: cursor-grok-4.6-xhigh
+  max_context: 256000
+  reasoning_effort: xhigh
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.6-xhigh-fast
+  provider: cursor-coordinator
+  model: cursor-grok-4.6-xhigh-fast
+  max_context: 256000
+  reasoning_effort: xhigh
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+      xhigh:
+        reasoning_effort: xhigh
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-low
+  provider: cursor-coordinator
+  model: cursor-grok-4.5-low
+  max_context: 256000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-low-fast
+  provider: cursor-coordinator
+  model: cursor-grok-4.5-low-fast
+  max_context: 256000
+  reasoning_effort: low
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-medium
+  provider: cursor-coordinator
+  model: cursor-grok-4.5-medium
+  max_context: 256000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-medium-fast
+  provider: cursor-coordinator
+  model: cursor-grok-4.5-medium-fast
+  max_context: 256000
+  reasoning_effort: medium
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-high
+  provider: cursor-coordinator
+  model: cursor-grok-4.5-high
+  max_context: 256000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+- name: cursor-grok-4.5-high-fast
+  provider: cursor-coordinator
+  model: cursor-grok-4.5-high-fast
+  max_context: 256000
+  reasoning_effort: high
+  variation_groups:
+    reasoning:
+      low:
+        reasoning_effort: low
+      medium:
+        reasoning_effort: medium
+      high:
+        reasoning_effort: high
+    speed:
+      normal:
+        extra_body.cli_fast: false
+      fast:
+        extra_body.cli_fast: true
+plugins:
+- name: cli_workspace
+  module: local_cli.workspace
+  class: CLIWorkspacePlugin
+  description: Bind external CLI invocations to the current creature workspace
+ui:
+  sdk: '>=1,<2'
+  root: ui
+  api: local_cli.workspace_access:router

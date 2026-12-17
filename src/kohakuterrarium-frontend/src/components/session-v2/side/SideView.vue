@@ -24,6 +24,7 @@ import { dockPanelComponent, dockPanelTitle } from "@/ext/dockPanels"
 import { useSessionV2 } from "@/components/session-v2/model/sessionContext"
 import { useV2T } from "@/components/session-v2/model/v2Strings"
 import { readLocalPref, writeLocalPref } from "@/utils/uiPrefs"
+import { useI18n } from "@/utils/i18n"
 
 /**
  * The side view beside the chat column: a side content (canvas, sub-agent,
@@ -37,11 +38,13 @@ const MAX_PCT = 60
 const WIDTH_KEY = "kt.v2.side.width"
 const ctx = useSessionV2()
 const t = useV2T()
+const { t: sharedT } = useI18n()
 
 const isPinnedWidget = computed(() => props.side.kind === "widget")
-const title = computed(() => (isPinnedWidget.value ? dockPanelTitle(props.side.payload.id, () => t(`widget.${props.side.payload.id}.title`)) : t(`side.${props.side.kind}.title`)))
+const title = computed(() => (props.side.kind === "roles" ? sharedT("team.title") : isPinnedWidget.value ? dockPanelTitle(props.side.payload.id, () => t(`widget.${props.side.payload.id}.title`)) : t(`side.${props.side.kind}.title`)))
 
 const SIDE_ICONS = {
+  roles: "i-carbon-user-role",
   canvas: "i-carbon-image",
   subagent: "i-carbon-bot",
   peek: "i-carbon-chat",

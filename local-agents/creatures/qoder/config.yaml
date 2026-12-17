@@ -1,0 +1,5 @@
+name: qoder
+version: "1.0"
+base_config: "@local-cli/creatures/base"
+controller:
+  llm: qoder-cli/qwen4-max-preview

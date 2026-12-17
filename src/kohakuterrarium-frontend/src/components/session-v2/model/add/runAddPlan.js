@@ -22,7 +22,8 @@ export const addApi = {
     return data
   },
   async addCreature(sid, body) {
-    const { data } = await api.post(`/sessions/active/${enc(sid)}/creatures`, body)
+    const route = body.pwd ? "/ext/local-cli/workspace-access" : "/sessions/active"
+    const { data } = await api.post(`${route}/${enc(sid)}/creatures`, body)
     return data
   },
   async addOutput(sid, from, to) {
@@ -48,6 +49,11 @@ export const addApi = {
     })
     return data
   },
+  async assignRole(sid, creature, role, instructions) {
+    return (
+      await api.put(`/ext/local-cli/roles/${enc(sid)}/${enc(creature)}`, { role, instructions })
+    ).data
+  },
 }
 
 export async function runAddPlan(
@@ -62,6 +68,9 @@ export async function runAddPlan(
   for (const [index, step] of steps.entries()) {
     try {
       switch (step.op) {
+        case "assignRole":
+          await client.assignRole(sessionId, who(step.creature), step.role, step.instructions)
+          break
         case "addChannel":
           await client.addChannel(sessionId, step.name, step.description)
           break

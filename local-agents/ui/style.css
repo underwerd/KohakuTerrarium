@@ -1,0 +1,111 @@
+.local-cli-team {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px;
+  color: var(--color-text, inherit);
+  overflow: auto;
+  height: 100%;
+}
+.local-cli-team h1 {
+  font-size: 22px;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+.local-cli-team p {
+  margin: 10px 0;
+  line-height: 1.7;
+}
+.local-cli-team label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.local-cli-team input,
+.local-cli-team select,
+.local-cli-team textarea {
+  border: 1px solid #8886;
+  border-radius: 7px;
+  padding: 8px 10px;
+  background: var(--color-surface, transparent);
+  color: inherit;
+  min-width: 0;
+  width: 100%;
+}
+.local-cli-team select option {
+  background: var(--color-surface, Canvas);
+  color: var(--color-text, CanvasText);
+}
+.local-cli-team textarea {
+  margin-bottom: 4px;
+  resize: vertical;
+}
+.local-cli-team button {
+  border: 1px solid #8886;
+  border-radius: 7px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.local-cli-team button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.local-cli-team .team-primary {
+  background: #6658aa;
+  color: white;
+}
+.local-cli-team .team-toolbar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+.local-cli-team .team-member {
+  border: 1px solid #8885;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 22px 0;
+}
+.local-cli-team legend {
+  padding: 0 8px;
+  font-weight: 600;
+}
+.local-cli-team .team-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.local-cli-team .team-model {
+  grid-column: span 2;
+}
+.local-cli-team .team-hint {
+  font-size: 12px;
+  opacity: 0.72;
+}
+.local-cli-team .team-error {
+  color: #d25b56;
+}
+.local-cli-team .team-result {
+  padding: 18px;
+  border: 1px solid #8885;
+  border-radius: 12px;
+}
+.local-cli-team pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.6 monospace;
+  padding: 12px;
+  margin: 10px 0;
+  background: #8881;
+  border-radius: 6px;
+}
+@media (max-width: 560px) {
+  .local-cli-team {
+    padding: 16px;
+  }
+  .local-cli-team .team-model {
+    grid-column: auto;
+  }
+}

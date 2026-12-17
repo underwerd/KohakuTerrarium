@@ -12,6 +12,7 @@ import lab from "./lab"
 import studioApp from "./studioApp"
 import settingsModels from "./settingsModels"
 import settingsModules from "./settingsModules"
+import teamRoles from "./teamRoles"
 
 // ``media``/``links``/``slash``/``messageActions`` carry genuine
 // ``chat.media.*`` / ``chat.link.*`` / ``chat.slash.error`` / ``chat.copy*``
@@ -29,6 +30,7 @@ export const messages = {
     ...studioApp.en,
     ...settingsModels.en,
     ...settingsModules.en,
+    ...teamRoles.en,
     "settings.imageContext.title": "Codex image context (default 50)",
   },
   "zh-TW": {
@@ -53,6 +55,7 @@ export const messages = {
     ...studioApp["zh-CN"],
     ...settingsModels["zh-CN"],
     ...settingsModules["zh-CN"],
+    ...teamRoles["zh-CN"],
     "settings.imageContext.title": "Codex 图片上下文数量（默认 50）",
   },
   ja: { ...ja, ...settingsModules.ja },

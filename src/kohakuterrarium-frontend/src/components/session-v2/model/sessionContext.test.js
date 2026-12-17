@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
 import { computed, ref } from "vue"
 
+vi.mock("@/stores/runtimeScope", () => ({ getRuntimeScope: () => "test-host" }))
 vi.mock("@/utils/uiPrefs", () => {
   const store = new Map()
   return {
@@ -105,9 +106,42 @@ describe("session v2 context", () => {
     expect(ctx.tab.value).toBe("workspace")
   })
 
-  it("remembers the tab per session", () => {
+  it("remembers the tab per session and follows a renamed agent without closing root", async () => {
     make("a").setTab("debug")
     expect(make("a").tab.value).toBe("debug")
     expect(make("b").tab.value).toBe("chat")
+    const chat = {
+      tabs: ["root", "worker"],
+      activeTab: "worker",
+      openTab: vi.fn(),
+      closeTab: vi.fn(),
+    }
+    const instanceId = ref("rename-group")
+    const refresh = vi.fn(async () => {})
+    const instance = ref({
+      id: "rename-group",
+      creatures: [{ creature_id: "worker-id", name: "worker" }],
+    })
+    const ctx = createSessionV2({ instance, instanceId, chat, refresh })
+    await ctx.refresh({ renamed: { oldName: "worker", newName: "reviewer" } })
+    expect(chat.openTab).toHaveBeenCalledWith("reviewer")
+    expect(chat.closeTab).toHaveBeenCalledWith("worker")
+    chat.openTab.mockClear()
+    chat.closeTab.mockClear()
+    await ctx.refresh({ renamed: { oldName: "root", newName: "chief" } })
+    expect(chat.closeTab).not.toHaveBeenCalled()
+    instance.value = {
+      id: "rename-group",
+      creatures: [{ creature_id: "worker-id", name: "graph-name" }],
+    }
+    expect(chat.openTab).toHaveBeenCalledWith("graph-name")
+    expect(chat.closeTab).toHaveBeenCalledWith("worker")
+    chat.openTab.mockClear()
+    chat.closeTab.mockClear()
+    refresh.mockImplementationOnce(async () => {
+      instanceId.value = "different-group"
+    })
+    await ctx.refresh({ renamed: { oldName: "worker", newName: "stale-name" } })
+    expect(chat.openTab).not.toHaveBeenCalledWith("stale-name")
   })
 })

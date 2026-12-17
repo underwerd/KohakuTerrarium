@@ -17,6 +17,8 @@
       </template>
     </div>
 
+    <RoleEditor v-if="session && !view.isSample" :group-id="session.id" />
+
     <section class="flex flex-col gap-1">
       <h4 class="kt-graph-section">{{ t("graph.section.members") }}</h4>
       <button v-for="m in members" :key="m.id" class="flex items-center gap-2 text-xs text-left hover:underline" @click="view.select('creature', m.id)">
@@ -35,6 +37,7 @@
 import { computed } from "vue"
 
 import SiteChip from "@/components/cluster/SiteChip.vue"
+import RoleEditor from "@/components/team/RoleEditor.vue"
 import { groupIcon, groupTitle, statusStyle } from "@/components/graph/graphTheme"
 import { sessionStopRequest } from "@/components/graph/dock/details/deleteRequests"
 import { useI18n } from "@/utils/i18n"

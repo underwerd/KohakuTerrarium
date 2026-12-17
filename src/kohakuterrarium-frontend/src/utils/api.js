@@ -227,6 +227,19 @@ export const configAPI = {
     return data
   },
 
+  async syncCliModels(force = false) {
+    try {
+      const { data } = await api.post("/ext/local-cli/models/refresh", null, {
+        params: { force },
+        timeout: 50_000,
+      })
+      return data
+    } catch (err) {
+      if (err.response?.status === 404) return null
+      throw err
+    }
+  },
+
   /** @returns {Promise<{name: string, description: string}[]>} */
   async getCommands() {
     const { data } = await api.get("/configs/commands")

@@ -1,0 +1,5 @@
+name: grok
+version: "1.0"
+base_config: "@local-cli/creatures/base"
+controller:
+  llm: cursor-cli/grok-4.7-high

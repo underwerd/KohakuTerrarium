@@ -1,0 +1,5 @@
+name: qoder-deepseek
+version: "1.0"
+base_config: "@local-cli/creatures/base"
+controller:
+  llm: qoder-cli/deepseek-v4.1-flash-max-1m

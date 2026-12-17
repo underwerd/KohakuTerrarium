@@ -21,6 +21,20 @@
               <span v-if="shown.name" class="text-[11px] text-coral">{{ t(errors.name) }}</span>
             </label>
 
+            <div class="flex flex-col gap-2">
+              <LocalPathField v-model="form.workspace" :label="sharedT('team.workspace')" :placeholder="inheritedWorkspace || sharedT('team.inheritWorkspace')" :browse-label="t('add.browse')" test-id="add-workspace" />
+              <p class="text-xs text-warm-500">{{ sharedT(form.workspace.trim() ? "team.workspaceHint" : "team.inheritWorkspace") }}</p>
+              <WorkspaceAccess :path="form.workspace.trim() || inheritedWorkspace" :remote="remoteSession" @pending="accessPending = $event" />
+            </div>
+
+            <label class="flex flex-col gap-1 text-xs"
+              >{{ sharedT("team.role")
+              }}<select v-model="form.role" :class="INPUT" class="h-9" data-test="add-role">
+                <option value="">{{ sharedT("team.unspecified") }}</option>
+                <option v-for="id in ROLE_IDS" :key="id" :value="id">{{ sharedT(`team.role.${id}`) }}</option>
+              </select></label
+            >
+            <label class="flex flex-col gap-1 text-xs">{{ sharedT("team.instructions") }}<textarea v-model="form.roleInstructions" :class="INPUT" rows="3" maxlength="10000" data-test="add-role-instructions" /></label>
             <template v-if="form.kind === 'creature'">
               <div class="flex flex-col gap-1 h-56">
                 <span class="text-xs font-medium text-warm-600 dark:text-warm-300">{{ t("add.config") }}</span>
@@ -108,9 +122,10 @@
             <span v-for="(s, i) in resume ? resume.steps : plan" :key="i" class="kt-v2-edge px-2 py-0.5 rounded-md border font-mono text-warm-700 dark:text-warm-200">{{ stepLabel(s) }}</span>
           </div>
           <div v-if="failure" class="text-xs text-coral" role="alert" data-test="add-failure">{{ failure }}</div>
+          <div v-else-if="accessPending" class="text-xs text-warm-500">{{ sharedT("team.accessPending") }}</div>
           <div class="flex items-center justify-end gap-2">
             <button type="button" class="h-8 px-4 rounded-lg text-sm text-warm-600 dark:text-warm-300 hover:bg-warm-100 dark:hover:bg-warm-800 disabled:opacity-50" :disabled="busy" @click="close">{{ resume ? t("add.done") : t("add.cancel") }}</button>
-            <button type="button" class="h-8 px-4 rounded-lg text-sm bg-iolite text-white hover:bg-iolite-shadow disabled:opacity-50" :disabled="busy" data-test="add-submit" @click="submit">{{ busy ? t("add.working") : resume ? t("add.retry") : t("add.submit") }}</button>
+            <button type="button" class="h-8 px-4 rounded-lg text-sm bg-iolite text-white hover:bg-iolite-shadow disabled:opacity-50" :disabled="busy || accessPending" data-test="add-submit" @click="submit">{{ busy ? t("add.working") : resume ? t("add.retry") : t("add.submit") }}</button>
           </div>
         </footer>
       </div>
@@ -124,11 +139,14 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue"
 import ChipToggles from "@/components/session-v2/add/ChipToggles.vue"
 import ConfigPicker from "@/components/session-v2/add/ConfigPicker.vue"
 import LocalPathField from "@/components/session-v2/add/LocalPathField.vue"
+import WorkspaceAccess from "@/components/team/WorkspaceAccess.vue"
 import { ADD_KINDS, NEW, buildAddPlan, emptyAddForm, isValidName, suggestName, validateAddForm } from "@/components/session-v2/model/add/addPlan"
 import { errorText, runAddPlan } from "@/components/session-v2/model/add/runAddPlan"
 import { useSessionV2 } from "@/components/session-v2/model/sessionContext"
 import { visibleChannels } from "@/components/session-v2/model/sessionChannels"
 import { useV2T } from "@/components/session-v2/model/v2Strings"
+import { useI18n } from "@/utils/i18n"
+import { ROLE_IDS } from "@/utils/teamRoles"
 
 /**
  * "Add to session": one dialog for every way to grow a running session —
@@ -146,6 +164,7 @@ const MAX_IMPORT_BYTES = 512 * 1024
 
 const ctx = useSessionV2()
 const t = useV2T()
+const { t: sharedT } = useI18n()
 
 const form = reactive(emptyAddForm(props.kind))
 const newChannel = ref("")
@@ -157,6 +176,9 @@ const attempted = ref(false)
 const busy = ref(false)
 const failure = ref("")
 const resume = ref(null)
+const accessPending = ref(false)
+const inheritedWorkspace = computed(() => ctx.instance.value?.pwd || "")
+const remoteSession = computed(() => Boolean(ctx.instance.value?.home_node && ctx.instance.value.home_node !== "_host"))
 
 const creatures = computed(() => (ctx.instance.value?.creatures || []).map((c) => c.name))
 const existingChannels = computed(() => visibleChannels(ctx.instance.value).map((c) => c.name))
@@ -225,10 +247,12 @@ async function importFile(event) {
 function stepLabel(s) {
   const name = (ref) => (ref === NEW ? form.name.trim() : ref)
   switch (s.op) {
+    case "assignRole":
+      return `${sharedT("team.title")}: ${sharedT("team.role." + s.role)}`
     case "addChannel":
       return t("add.step.addChannel", { name: s.name })
     case "addCreature":
-      return t("add.step.addCreature", { name: s.body.name })
+      return s.body.pwd ? `${t("add.step.addCreature", { name: s.body.name })} · ${s.body.pwd}` : t("add.step.addCreature", { name: s.body.name })
     case "addOutput":
       return t("add.step.addOutput", { from: name(s.from), to: name(s.to) })
     case "wire":
@@ -254,7 +278,7 @@ function conversationToOpen() {
 async function submit() {
   attempted.value = true
   failure.value = ""
-  if (busy.value) return
+  if (busy.value || accessPending.value) return
   if (!resume.value && !valid.value) return
   const steps = resume.value ? resume.value.steps : plan.value
   const total = resume.value ? resume.value.total : steps.length

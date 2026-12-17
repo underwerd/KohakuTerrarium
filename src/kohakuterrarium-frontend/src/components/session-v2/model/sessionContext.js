@@ -23,8 +23,9 @@
  *   column's `actions` ({compact, clear}) for the phone session menu.
  */
 
-import { computed, inject, provide, ref, shallowRef } from "vue"
+import { computed, inject, provide, ref, shallowRef, watch } from "vue"
 
+import { getRuntimeScope } from "@/stores/runtimeScope"
 import { readLocalPref, writeLocalPref } from "@/utils/uiPrefs"
 
 import { SESSION_TABS, sessionTabs } from "./sessionModel"
@@ -63,6 +64,37 @@ export function createSessionV2({
     writeLocalPref(tabKey(), id)
   }
 
+  function followRename(rename) {
+    if (chat._rootSourceName === rename.oldName) chat._rootSourceName = rename.newName
+    if (rename.oldName !== "root" && chat.tabs?.includes(rename.oldName)) {
+      const active = chat.activeTab
+      chat.openTab(rename.newName)
+      chat.closeTab(rename.oldName)
+      if (active && active !== rename.oldName) chat.openTab(active)
+    }
+    if (side.value?.kind === "roles" && side.value.payload.agent === rename.oldName) {
+      side.value = { ...side.value, payload: { ...side.value.payload, agent: rename.id } }
+    }
+  }
+  // Names can also change in Graph or another browser tab; follow stable member IDs.
+  watch(
+    () => ({
+      id: instance.value?.id,
+      scope: getRuntimeScope(),
+      members: instance.value?.creatures || [],
+    }),
+    (next, previous) => {
+      if (next.id !== previous?.id || next.scope !== previous.scope) return
+      for (const old of previous.members) {
+        const id = old.creature_id || old.id
+        const member = next.members.find((row) => id && (row.creature_id || row.id) === id)
+        if (member && old.name !== member.name)
+          followRename({ id, oldName: old.name, newName: member.name })
+      }
+    },
+    { flush: "sync" },
+  )
+
   return {
     instance,
     instanceId,
@@ -70,9 +102,14 @@ export function createSessionV2({
     focused,
     sessionId: computed(() => instance.value?.graph_id || instance.value?.id || instanceId.value),
     /** Reload the shown instance after a mutation; failures are swallowed (the poll retries). */
-    async refresh() {
+    async refresh(change) {
+      const group = instanceId.value,
+        scope = getRuntimeScope()
       try {
         await refresh?.()
+        if (group !== instanceId.value || scope !== getRuntimeScope()) return
+        const rename = change?.renamed
+        if (rename) followRename(rename)
       } catch {
         /* the shell's own poll retries */
       }

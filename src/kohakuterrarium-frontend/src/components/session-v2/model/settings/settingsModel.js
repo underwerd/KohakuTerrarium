@@ -11,8 +11,13 @@ export const SETTINGS_GROUPS = [
     labelKey: "set.group.agent",
     sections: [
       { id: "model", icon: "i-carbon-chip", keywords: ["llm", "provider"] },
+      { id: "roles", icon: "i-carbon-user-role", keywords: ["role", "team", "职责", "分工"] },
       { id: "modules", icon: "i-carbon-tools", keywords: ["tools", "plugins", "mcp"] },
-      { id: "workspace", icon: "i-carbon-folder", keywords: ["directory", "cwd", "path"] },
+      {
+        id: "workspace",
+        icon: "i-carbon-folder",
+        keywords: ["directory", "cwd", "path", "permissions", "权限"],
+      },
       { id: "env", icon: "i-carbon-cloud", keywords: ["environment", "variables", "pwd"] },
     ],
   },

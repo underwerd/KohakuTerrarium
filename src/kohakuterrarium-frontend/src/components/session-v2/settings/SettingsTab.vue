@@ -14,6 +14,7 @@ import EnvSection from "@/components/session-v2/settings/EnvSection.vue"
 import ExtensionsSection from "@/components/session-v2/settings/ExtensionsSection.vue"
 import ModulesSection from "@/components/session-v2/settings/ModulesSection.vue"
 import ModelSection from "@/components/session-v2/settings/ModelSection.vue"
+import RolesSection from "@/components/session-v2/settings/RolesSection.vue"
 import TriggersSection from "@/components/session-v2/settings/TriggersSection.vue"
 import WorkspaceSection from "@/components/session-v2/settings/WorkspaceSection.vue"
 import SettingsLayout from "@/components/settings/layout/SettingsLayout.vue"
@@ -26,6 +27,7 @@ import { readLocalPref, writeLocalPref } from "@/utils/uiPrefs"
  */
 const SECTION_COMPONENTS = {
   model: ModelSection,
+  roles: RolesSection,
   modules: ModulesSection,
   env: EnvSection,
   triggers: TriggersSection,
@@ -37,7 +39,7 @@ const KEY = "kt.v2.settings.section"
 
 const t = useV2T()
 const { t: sharedT } = useI18n()
-const sectionTitle = (id) => (id === "modules" ? sharedT("settings.section.modules") : t(`set.${id}.title`))
+const sectionTitle = (id) => (id === "roles" ? sharedT("team.title") : id === "modules" ? sharedT("settings.section.modules") : t(`set.${id}.title`))
 
 const groups = computed(() =>
   SETTINGS_GROUPS.map((group) => ({

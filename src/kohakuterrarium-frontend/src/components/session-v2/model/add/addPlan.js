@@ -28,6 +28,9 @@ export function emptyAddForm(kind = "creature") {
     kind,
     name: "",
     configPath: "",
+    workspace: "",
+    role: "",
+    roleInstructions: "",
     configYaml: "",
     recipePath: "",
     description: "",
@@ -103,6 +106,7 @@ export function buildAddPlan(form) {
   if (isCreatureKind(form.kind)) {
     const name = form.name.trim()
     const body = { name }
+    if (form.workspace?.trim()) body.pwd = form.workspace.trim()
     if (form.kind === "creature") body.config_path = form.configPath.trim()
     else body.config_yaml = form.configYaml
     steps.push({ op: "addCreature", body })
@@ -114,6 +118,13 @@ export function buildAddPlan(form) {
       steps.push({ op: "wire", creature: NEW, channel: ch, direction: "send" })
     if (form.outputTo) steps.push({ op: "addOutput", from: NEW, to: form.outputTo })
     for (const src of form.inputsFrom) steps.push({ op: "addOutput", from: src, to: NEW })
+    if (form.role || form.roleInstructions?.trim())
+      steps.push({
+        op: "assignRole",
+        creature: NEW,
+        role: form.role || "custom",
+        instructions: form.roleInstructions || "",
+      })
   } else if (form.kind === "terrarium") {
     steps.push({ op: "applyRecipe", configPath: form.recipePath.trim() })
   } else if (form.kind === "channel") {

@@ -2,6 +2,9 @@
   <div class="kt-v2-chatcol h-full min-h-0 flex flex-col relative" :class="{ 'ring-2 ring-inset ring-iolite/30': dragOver }" :style="reserveRight ? { paddingRight: '23.5rem' } : null" @dragenter="onDragEnter" @dragleave="onDragLeave" @dragover="onDragOver" @drop="onDrop">
     <SideConversationHost :side="composer.sideConversation" />
     <ConversationStrip v-if="strip" :narrow="narrow" />
+    <div v-if="!strip && roleTarget" class="shrink-0 flex justify-end px-4 py-2 border-b kt-v2-line">
+      <button type="button" class="text-xs text-iolite flex items-center gap-1" data-test="chat-edit-role" @click="ctx.openSide('roles', { agent: roleTarget })"><span class="i-carbon-user-role" />{{ it("team.title") }}</button>
+    </div>
     <div v-if="empty" class="flex-1 min-h-0 flex flex-col items-center justify-end pb-6 px-4">
       <ChatEmptyHero :tab-key="tabKey" />
     </div>
@@ -58,6 +61,7 @@ const chat = ctx.chat
 const { t: it } = useI18n()
 const t = useV2T()
 const tabKey = computed(() => chat.activeTab || null)
+const roleTarget = computed(() => (!chat.activeTab || chat.activeTab.startsWith("ch:") ? "" : chat.activeTab === "root" ? chat._rootSourceName || "root" : chat.activeTab))
 const instanceId = computed(() => ctx.instance.value?.id || chat._instanceId || null)
 
 watch(

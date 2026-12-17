@@ -1,0 +1,5 @@
+name: agy
+version: "1.0"
+base_config: "@local-cli/creatures/base"
+controller:
+  llm: agy-cli/gemini-4-argon-high

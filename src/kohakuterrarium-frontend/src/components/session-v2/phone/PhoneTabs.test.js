@@ -40,7 +40,8 @@ describe("phone Settings", () => {
   it("lists the sections and opens one as a page; the model page opens a creature's model sheet", async () => {
     const { wrapper, ctx } = mountInSession(SettingsTab, { tab: "settings" })
     await flushPromises()
-    expect(wrapper.findAll("[data-section]")).toHaveLength(7)
+    expect(wrapper.findAll("[data-section]")).toHaveLength(8)
+    expect(wrapper.find("[data-section='roles']").exists()).toBe(true)
     await wrapper.find("[data-section='modules']").trigger("click")
     await flushPromises()
     expect(wrapper.find("[data-test='module-settings']").exists()).toBe(true)

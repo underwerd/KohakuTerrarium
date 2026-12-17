@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { LOCALES, V2_STRINGS, translate } from "./v2Strings"
+import { SIDE_KINDS } from "./registry"
 
 const SOURCES = Object.entries({
   ...import.meta.glob("../**/*.{vue,js}", { query: "?raw", import: "default", eager: true }),
@@ -72,6 +73,7 @@ describe("v2 strings", () => {
     expect(SOURCES.length).toBeGreaterThan(40)
     expect(CALLED.length).toBeGreaterThan(100)
     expect(CALLED.filter(({ key }) => !(key in V2_STRINGS.en))).toEqual([])
+    for (const kind of SIDE_KINDS) expect(V2_STRINGS.en[`side.${kind}.title`], kind).toBeTruthy()
   })
 
   it("defines no key the source never uses", () => {

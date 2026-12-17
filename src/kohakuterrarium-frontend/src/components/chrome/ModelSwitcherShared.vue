@@ -26,7 +26,7 @@
         <!-- Search -->
         <div class="flex items-center gap-2">
           <el-input v-model="searchQuery" size="small" placeholder="Search model or provider…" clearable @keydown.esc="popoverVisible = false" />
-          <el-button size="small" :loading="refreshing" @click="refreshInventory">Refresh</el-button>
+          <el-button size="small" :loading="refreshing || syncing" data-test="model-refresh" @click="refreshInventory">Refresh</el-button>
         </div>
 
         <!-- Three-pane on desktop (provider rail | model list |
@@ -117,6 +117,7 @@ const activeInstanceId = computed(() => ctx.instance.value?.id || null)
 const canPickModel = computed(() => !!activeInstanceId.value && !!selectedTarget.value)
 
 const applying = ref(false)
+const syncing = ref(false)
 const popoverVisible = ref(false)
 const searchQuery = ref("")
 
@@ -310,7 +311,18 @@ function reconcileDraft() {
 }
 
 async function refreshInventory() {
-  await refreshModels()
+  if (syncing.value) return
+  syncing.value = true
+  try {
+    if (ctx.inventory.syncCliModels) {
+      const report = await ctx.inventory.syncCliModels(true)
+      if (report?.failed?.length) ElMessage.warning(`Could not refresh CLI models: ${report.failed.join(", ")}`)
+    } else await refreshModels()
+  } catch (err) {
+    ElMessage.warning(`Could not refresh CLI models: ${err?.message || err}`)
+  } finally {
+    syncing.value = false
+  }
   reconcileDraft()
 }
 
@@ -344,6 +356,10 @@ watch(popoverVisible, (open) => {
   if (!open) return
   resetDraftFromCurrent()
   revalidateIfStale().then(() => reconcileDraft())
+  ctx.inventory
+    .syncCliModels?.(false)
+    .then(() => reconcileDraft())
+    .catch(() => {})
 })
 
 watch(currentModel, () => {

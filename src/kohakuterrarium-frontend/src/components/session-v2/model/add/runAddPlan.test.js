@@ -19,6 +19,7 @@ function fakeClient({ failOn } = {}) {
     addOutput: record("addOutput", { status: "wired" }),
     wire: record("wire", { status: "wired" }),
     applyRecipe: record("applyRecipe", { creature_ids: ["c1", "c2"] }),
+    assignRole: record("assignRole", { members: [] }),
   }
 }
 
@@ -32,9 +33,10 @@ describe("runAddPlan", () => {
       { op: "addOutput", from: NEW, to: "root" },
       { op: "addOutput", from: "swe", to: NEW },
       { op: "wire", creature: "root", channel: "findings", direction: "send" },
+      { op: "assignRole", creature: NEW, role: "reviewer", instructions: "Review tests/" },
     ]
     const res = await runAddPlan("sid", steps, client)
-    expect(res).toEqual({ done: 6, createdId: "cid-rev", createdIds: ["cid-rev"] })
+    expect(res).toEqual({ done: 7, createdId: "cid-rev", createdIds: ["cid-rev"] })
     expect(client.calls).toEqual([
       ["addChannel", "sid", "findings", ""],
       ["addCreature", "sid", { name: "rev" }],
@@ -42,6 +44,7 @@ describe("runAddPlan", () => {
       ["addOutput", "sid", "cid-rev", "root"],
       ["addOutput", "sid", "swe", "cid-rev"],
       ["wire", "sid", "root", "findings", "send"],
+      ["assignRole", "sid", "cid-rev", "reviewer", "Review tests/"],
     ])
   })
 
@@ -55,13 +58,18 @@ describe("runAddPlan", () => {
   it("resumes the remaining steps with the creature created by the failed run", async () => {
     const failing = fakeClient({ failOn: "wire" })
     const steps = [
-      { op: "addCreature", body: { name: "rev" } },
+      { op: "addCreature", body: { name: "rev", pwd: "/work/knowledge" } },
       { op: "wire", creature: NEW, channel: "t", direction: "listen" },
       { op: "addOutput", from: NEW, to: "root" },
     ]
     let failure = null
     await runAddPlan("sid", steps, failing).catch((e) => (failure = e))
     expect(failure).toMatchObject({ index: 1, createdId: "cid-rev" })
+    expect(failing.calls[0]).toEqual([
+      "addCreature",
+      "sid",
+      { name: "rev", pwd: "/work/knowledge" },
+    ])
     const retry = fakeClient()
     await runAddPlan("sid", steps.slice(failure.index), retry, { createdId: failure.createdId })
     expect(retry.calls).toEqual([

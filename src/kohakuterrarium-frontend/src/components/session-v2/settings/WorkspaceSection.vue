@@ -21,6 +21,7 @@
         </template>
       </SettingsRow>
     </SettingsGroup>
+    <WorkspaceAccess v-if="currentPwd" :path="currentPwd" :remote="remoteSession" />
     <template #actions>
       <span class="flex-1" />
       <button class="h-8 px-3 rounded-md text-sm text-warm-600 dark:text-warm-300 hover:bg-warm-200/60 dark:hover:bg-warm-800 disabled:opacity-40" :disabled="!dirty || saving" @click="reset">{{ t("set.reset") }}</button>
@@ -40,6 +41,7 @@ import CreaturePicker from "@/components/session-v2/settings/CreaturePicker.vue"
 import SectionShell from "@/components/session-v2/settings/SectionShell.vue"
 import SettingsGroup from "@/components/settings/ui/SettingsGroup.vue"
 import SettingsRow from "@/components/settings/ui/SettingsRow.vue"
+import WorkspaceAccess from "@/components/team/WorkspaceAccess.vue"
 import { useSectionLoad, useSectionTarget } from "@/components/session-v2/settings/useSectionTarget"
 import { readLocalJsonPref, writeLocalJsonPref } from "@/utils/uiPrefs"
 import { terrariumAPI } from "@/utils/api"
@@ -58,6 +60,7 @@ const recent = ref([])
 const saving = ref(false)
 const error = ref("")
 const status = ref("")
+const remoteSession = computed(() => Boolean(session.instance.value?.home_node && session.instance.value.home_node !== "_host"))
 
 const recentKey = computed(() => (session.sessionId.value && target.value ? `${session.sessionId.value}:${target.value}` : ""))
 const listId = computed(() => `v2-cwd-${recentKey.value.replace(/[^\w-]/g, "_")}`)
@@ -74,6 +77,8 @@ function remember(path) {
 async function load(isCurrent) {
   error.value = ""
   status.value = ""
+  currentPwd.value = ""
+  draft.value = ""
   const list = recentKey.value ? readLocalJsonPref(RECENT_PREFIX + recentKey.value, []) : []
   recent.value = Array.isArray(list) ? list.filter((p) => typeof p === "string") : []
   if (!recentKey.value) return
@@ -83,7 +88,6 @@ async function load(isCurrent) {
     currentPwd.value = data?.pwd || ""
   } catch (err) {
     if (!isCurrent()) return
-    currentPwd.value = session.instance.value?.pwd || ""
     error.value = errorText(err)
   }
   draft.value = currentPwd.value

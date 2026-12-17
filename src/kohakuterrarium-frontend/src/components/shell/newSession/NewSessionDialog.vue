@@ -24,13 +24,30 @@
 
           <SitePicker v-model="onNode" :label="t('cluster.spawn.label')" :execution-target="mode === 'creature'" />
 
-          <LocalPathField v-model="pwd" :label="t('lab.new.pwd')" placeholder="/home/user/my-project" :browse-label="t('lab.new.browse')" test-id="new-pwd" @update:model-value="pwdTouched = true" />
-
-          <div class="flex flex-col gap-1 h-64 shrink-0">
-            <span class="text-xs font-medium text-warm-600 dark:text-warm-300">{{ t(mode === "creature" ? "lab.new.config" : "lab.new.recipe") }}</span>
-            <ConfigPicker v-model="configPath" :kind="mode" :on-node="mode === 'creature' ? onNode : ''" :site-required="mode === 'creature'" class="flex-1" />
+          <div class="flex flex-col gap-2">
+            <LocalPathField v-model="pwd" :label="t(mode === 'team' ? 'team.teamWorkspace' : 'team.workspace')" placeholder="/home/user/my-project" :browse-label="t('lab.new.browse')" test-id="new-pwd" @update:model-value="pwdTouched = true" />
+            <p class="text-xs text-warm-500">{{ t(mode === "team" ? "team.teamWorkspaceHint" : mode === "terrarium" ? "team.recipeWorkspaceHint" : "team.workspaceHint") }}</p>
+            <WorkspaceAccess :path="pwd" :remote="onNode !== '_host'" @pending="accessPending = $event" />
           </div>
-          <LocalPathField v-model="configPath" :label="t(mode === 'creature' ? 'lab.new.localConfig' : 'lab.new.localRecipe')" :placeholder="mode === 'creature' ? '/path/to/creature-folder · @pkg/creatures/name' : '/path/to/terrarium-folder · @pkg/terrariums/name'" :browse-label="t('lab.new.browse')" test-id="new-config-path" />
+
+          <TeamComposition v-if="mode === 'team'" v-model="team" />
+          <template v-else>
+            <div class="flex flex-col gap-1 h-64 shrink-0">
+              <span class="text-xs font-medium text-warm-600 dark:text-warm-300">{{ t(mode === "creature" ? "lab.new.config" : "lab.new.recipe") }}</span>
+              <ConfigPicker v-model="configPath" :kind="mode" :on-node="mode === 'creature' ? onNode : ''" :site-required="mode === 'creature'" class="flex-1" />
+            </div>
+            <LocalPathField v-model="configPath" :label="t(mode === 'creature' ? 'lab.new.localConfig' : 'lab.new.localRecipe')" :placeholder="mode === 'creature' ? '/path/to/creature-folder · @pkg/creatures/name' : '/path/to/terrarium-folder · @pkg/terrariums/name'" :browse-label="t('lab.new.browse')" test-id="new-config-path" />
+          </template>
+          <template v-if="mode === 'creature'">
+            <label class="flex flex-col gap-1 text-xs"
+              >{{ t("team.role")
+              }}<select v-model="role" :class="INPUT" class="h-9" data-test="new-role">
+                <option value="">{{ t("team.unspecified") }}</option>
+                <option v-for="id in ROLE_IDS" :key="id" :value="id">{{ t(`team.role.${id}`) }}</option>
+              </select></label
+            >
+            <label class="flex flex-col gap-1 text-xs">{{ t("team.instructions") }}<textarea v-model="instructions" :class="INPUT" rows="3" maxlength="10000" data-test="new-role-instructions" /></label>
+          </template>
 
           <div v-if="!silent" class="flex items-center gap-2 text-xs">
             <span class="text-warm-500">{{ t("lab.new.openAfter") }}</span>
@@ -42,6 +59,7 @@
 
         <footer class="kt-v2-line shrink-0 border-t px-5 py-3 flex flex-col gap-2">
           <div v-if="error" class="text-xs text-coral" role="alert" data-test="new-error">{{ error }}</div>
+          <div v-else-if="accessPending" class="text-xs text-warm-500">{{ t("team.accessPending") }}</div>
           <div class="flex items-center gap-2">
             <button type="button" class="text-xs text-iolite dark:text-iolite-light hover:underline" data-test="new-history" @click="openHistory">{{ t("lab.new.resumeInstead") }}</button>
             <span class="flex-1" />
@@ -60,6 +78,9 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import SitePicker from "@/components/cluster/SitePicker.vue"
 import ConfigPicker from "@/components/session-v2/add/ConfigPicker.vue"
 import LocalPathField from "@/components/session-v2/add/LocalPathField.vue"
+import TeamComposition from "@/components/team/TeamComposition.vue"
+import WorkspaceAccess from "@/components/team/WorkspaceAccess.vue"
+import { defaultTeam, ROLE_IDS, teamRolesAPI } from "@/utils/teamRoles"
 import { useClusterStore } from "@/stores/cluster"
 import { useTabsStore } from "@/stores/tabs"
 import { configAPI } from "@/utils/api"
@@ -89,6 +110,7 @@ const BUTTON = "kt-v2-edge kt-v2-panel h-9 px-3 rounded-lg border text-xs text-w
 const MODES = [
   { id: "creature", icon: "i-carbon-bot" },
   { id: "terrarium", icon: "i-carbon-network-4" },
+  { id: "team", icon: "i-carbon-user-role" },
 ]
 const OPEN_MODES = ["none", "chat", "both"]
 
@@ -103,9 +125,13 @@ const onNode = ref(initialNode(mode.value))
 const pwd = ref(props.initialPwd)
 const pwdTouched = ref(Boolean(props.initialPwd))
 const configPath = ref(props.initialConfig)
+const team = ref(defaultTeam()),
+  role = ref(""),
+  instructions = ref("")
 const attachMode = ref("none")
 const starting = ref(false)
 const error = ref("")
+const accessPending = ref(false)
 let pwdRequest = 0
 
 function initialNode(kind) {
@@ -116,9 +142,9 @@ function initialNode(kind) {
 
 const siteReady = computed(() => {
   if (!onNode.value) return false
-  return !(cluster.isCluster && mode.value === "terrarium" && onNode.value === "_host")
+  return !(cluster.isCluster && mode.value !== "creature" && onNode.value === "_host")
 })
-const canSubmit = computed(() => !starting.value && siteReady.value && !!pwd.value.trim() && !!configPath.value.trim())
+const canSubmit = computed(() => !starting.value && !accessPending.value && siteReady.value && !!pwd.value.trim() && (mode.value === "team" || !!configPath.value.trim()))
 
 function setMode(next) {
   if (next === mode.value) return
@@ -159,9 +185,12 @@ async function submit() {
   error.value = ""
   try {
     const openMode = props.silent ? "none" : attachMode.value
+    let launchConfig = configPath.value.trim()
+    if (mode.value === "team") launchConfig = (await teamRolesAPI.prepare({ team: team.value })).config_path
+    else if (mode.value === "creature" && (role.value || instructions.value.trim())) launchConfig = (await teamRolesAPI.prepare({ config_path: launchConfig, role: role.value || "custom", instructions: instructions.value })).config_path
     const id = await tabs.createSession({
-      kind: mode.value,
-      configPath: configPath.value.trim(),
+      kind: mode.value === "team" ? "terrarium" : mode.value,
+      configPath: launchConfig,
       pwd: pwd.value.trim(),
       name: name.value.trim() || namePlaceholder.value,
       attachMode: openMode,
