@@ -8,7 +8,9 @@ from local_cli.role_state import coordinator_workers
 
 class SavedRoleCoordinator:
     async def _stream_chat(self, messages, **kwargs):
-        workers = coordinator_workers(messages, self.config.extra or {}, None)
+        workers = coordinator_workers(
+            messages, self.config.extra or {}, None, context=self._coordinator_context
+        )
         if workers is not None:
             if self.config.extra is None:
                 self.config.extra = {}

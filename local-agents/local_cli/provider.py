@@ -28,6 +28,7 @@ class ExternalCLIProvider(BaseLLMProvider):
         if not math.isfinite(self.timeout) or self.timeout <= 0:
             raise ValueError("cli_timeout must be finite and greater than zero")
         self._inflight = set()
+        self._coordinator_context = None
 
     @classmethod
     def from_profile(cls, profile):
@@ -42,6 +43,7 @@ class ExternalCLIProvider(BaseLLMProvider):
 
     def _reset_fork_state(self) -> None:
         self._inflight = set()
+        self._coordinator_context = None
 
     def with_model(self, name: str):
         clone = type(self)(replace(self.config, model=name))

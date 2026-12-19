@@ -26,10 +26,12 @@ class CursorCoordinatorProvider(CursorCLIProvider):
             async for chunk in super()._stream_chat(messages, **kwargs):
                 yield chunk
             return
-        workers = coordinator_workers(messages, self.config.extra or {}, [])
+        workers = coordinator_workers(
+            messages, self.config.extra or {}, [], context=self._coordinator_context
+        )
         if (
             not isinstance(workers, list)
-            or not workers
+            or (not workers and self._coordinator_context is None)
             or any(not isinstance(worker, str) or not worker for worker in workers)
         ):
             raise ValueError("coordinator_workers must be a non-empty list of names")
@@ -48,6 +50,12 @@ class CursorCoordinatorProvider(CursorCLIProvider):
         )
         text, self._last_usage = await self._invoke(
             messages, output_instruction=instruction
+        )
+        workers = coordinator_workers(
+            messages,
+            self.config.extra or {},
+            workers,
+            context=self._coordinator_context,
         )
         answer, calls = parse_decision(text.strip(), scheduling_tools, workers)
         self._last_tool_calls = calls

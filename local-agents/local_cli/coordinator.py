@@ -27,7 +27,10 @@ class AgyCoordinatorProvider(AgyCLIProvider):
                 yield chunk
             return
         workers = coordinator_workers(
-            messages, self.config.extra or {}, ["codex", "qoder", "grok"]
+            messages,
+            self.config.extra or {},
+            ["codex", "qoder", "grok"],
+            context=self._coordinator_context,
         )
         instruction = (
             "Act as the team's coordinator, not an implementation worker. "
@@ -52,6 +55,12 @@ class AgyCoordinatorProvider(AgyCLIProvider):
                 extra_args=("--json-schema", str(schema_path)),
                 output_instruction=instruction,
             )
+        workers = coordinator_workers(
+            messages,
+            self.config.extra or {},
+            workers,
+            context=self._coordinator_context,
+        )
         answer, calls = parse_decision(text, scheduling_tools, workers)
         self._last_tool_calls = calls
         if answer:

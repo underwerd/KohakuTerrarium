@@ -44,9 +44,15 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
                         [{"role": "user", "content": "你好"}]
                     )
                     self.assertEqual(json.loads(result.content)["cwd"], directory)
+                    binding = object()
+                    provider._coordinator_context = binding
                     sibling = provider.fork()
                     self.assertIsNot(sibling._inflight, provider._inflight)
-                    self.assertEqual(sibling.with_model("other").config.model, "other")
+                    self.assertIsNone(sibling._coordinator_context)
+                    self.assertIs(provider._coordinator_context, binding)
+                    changed = provider.with_model("other")
+                    self.assertEqual(changed.config.model, "other")
+                    self.assertIsNone(changed._coordinator_context)
                     await sibling.close()
                     result = await provider.chat_complete(
                         [{"role": "user", "content": "Still usable"}]
